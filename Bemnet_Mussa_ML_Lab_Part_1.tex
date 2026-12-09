@@ -1,0 +1,1550 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accent}{RGB}{45, 110, 175}
+\definecolor{codebg}{RGB}{247, 249, 252}
+\definecolor{outbg}{RGB}{243, 248, 244}
+\definecolor{bordergray}{RGB}{210, 218, 226}
+\definecolor{outborder}{RGB}{165, 205, 175}
+\definecolor{kwcolor}{RGB}{0, 82, 165}
+\definecolor{strcolor}{RGB}{163, 21, 21}
+\definecolor{cmtcolor}{RGB}{90, 110, 95}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    pdftitle={Machine Learning Lab Part-I: Python Execution Results},
+    pdfauthor={Bemnet Mussa}
+}
+
+\titleformat{\section}
+  {\Large\bfseries\color{primary}}
+  {\thesection.}{0.6em}{}
+  [\vspace{-0.4em}\rule{\textwidth}{0.6pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{accent}}
+  {}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{gray}{Machine Learning Lab --- Part I (Python)}}
+\rhead{\small\textcolor{gray}{Bemnet Mussa (UGR/30257/15)}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{bordergray},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{kwcolor}\bfseries,
+    stringstyle=\color{strcolor},
+    commentstyle=\color{cmtcolor}\itshape,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    aboveskip=4pt,
+    belowskip=4pt
+}
+
+\lstdefinestyle{pythonout}{
+    backgroundcolor=\color{outbg},
+    frame=single,
+    rulecolor=\color{outborder},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    showstringspaces=false,
+    aboveskip=2pt,
+    belowskip=6pt
+}
+
+\begin{document}
+
+% --- Title Page ---
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\color{primary}\rule{\textwidth}{1.5pt}}\\[0.6cm]
+    {\Huge\bfseries\color{primary} Machine Learning Lab --- Part I}\\[0.35cm]
+    {\Large\color{accent} Python Code Execution \& Observed Results}\\[0.5cm]
+    {\color{primary}\rule{\textwidth}{1.5pt}}\\[1.8cm]
+
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Student Name:} & Bemnet Mussa \\
+        \textbf{Student ID:}   & UGR/30257/15 \\
+        \textbf{Instructor:}   & Dr. Mesfin \\
+        \textbf{Date:}         & December 9, 2026 \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{1.8cm}
+    \begin{minipage}{0.88\textwidth}
+        \textbf{Execution Summary}\\[0.3cm]
+        All 53 executable Python code cells from \texttt{1-Python Lab Part-I.html} were extracted and executed locally in a clean Python 3.12.3 environment (\texttt{numpy 2.4.6}, \texttt{scipy 1.17.1}, \texttt{pandas 3.0.3}, \texttt{matplotlib 3.11.0}, \texttt{scikit-learn 1.9.1}). Every cell ran to completion with \textbf{0 errors}, producing \textbf{35 text outputs} and \textbf{18 generated figures}.
+    \end{minipage}
+
+    \vfill
+    {\small\textcolor{gray}{Generated from local execution of \texttt{1-Python\_Lab\_Part-I.ipynb}}}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+\section{Descriptive Statistics: Mean, Median, Mode, Standard Deviation \& Percentiles}
+
+\subsection*{Code Cell 1}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Use the NumPy mean() method to find the average speed:
+import numpy
+speed = [99,86,87,88,111,86,103,87,94,78,77,85,86]
+x = numpy.mean(speed)
+print(x)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+89.76923076923077
+
+\end{lstlisting}
+
+\subsection*{Code Cell 2}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Use the NumPy median() method to find the middle value:
+import numpy
+speed = [99,86,87,88,111,86,103,87,94,78,77,85,86]
+x = numpy.median(speed)
+print(x)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+87.0
+
+\end{lstlisting}
+
+\subsection*{Code Cell 3}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Use the NumPy median() method to find the middle value:
+import numpy
+speed = [99,86,87,88,86,103,87,94,78,77,85,86]
+x = numpy.median(speed)
+print(x)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+86.5
+
+\end{lstlisting}
+
+\subsection*{Code Cell 4}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Use the SciPy mode() method to find the number that appears the most:
+from scipy import stats
+speed = [99,86,87,88,111,86,103,87,94,78,77,85,86]
+x = stats.mode(speed)
+print(x)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+ModeResult(mode=np.int64(86), count=np.int64(3))
+
+\end{lstlisting}
+
+\subsection*{Code Cell 5}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Use the NumPy std() method to find the standard deviation:
+import numpy
+speed = [86,87,88,86,87,85,86]
+x = numpy.std(speed)
+print(x)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+0.9035079029052513
+
+\end{lstlisting}
+
+\subsection*{Code Cell 6}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Use the NumPy var() method to find the variance:
+import numpy
+speed = [32,111,138,28,59,77,97]
+x = numpy.var(speed)
+print(x)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+1432.2448979591834
+
+\end{lstlisting}
+
+\subsection*{Code Cell 7}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Use the NumPy var() method to find the variance:
+import numpy
+speed = [32,111,138,28,59,77,97]
+x = numpy.std(speed)
+print(x)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+37.84501153334721
+
+\end{lstlisting}
+
+\section{Data Distributions \& Scatter Plots}
+
+\subsection*{Code Cell 8}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Create an array containing 250 random floats between 0 and 5:
+import numpy
+x = numpy.random.uniform(0.0, 5.0, 250)
+print(x)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+[4.70603111e+00 2.50735828e+00 4.17557760e+00 5.90619980e-01
+ 4.44949878e+00 1.47878931e+00 1.99748839e+00 1.75327169e+00
+ 8.32511841e-02 2.70105653e+00 2.57435117e+00 1.28105197e+00
+ 2.62762330e+00 1.28960431e+00 1.54086268e+00 1.94243122e+00
+ 1.32400909e+00 2.20724315e-01 7.55896724e-01 1.12185160e+00
+ 1.76506258e+00 3.67756604e+00 6.03882564e-01 3.84865032e+00
+ 1.78819487e+00 2.78193364e+00 2.66399195e+00 8.89816343e-01
+ 1.49716179e+00 2.36470830e+00 1.26293250e+00 1.78117804e-01
+ 4.67639353e-01 1.17731942e+00 3.12595020e+00 1.14253046e+00
+ 4.46196562e+00 2.26736560e+00 1.09404896e+00 3.77546063e+00
+ 1.17571740e+00 1.02414267e+00 1.78691944e+00 4.82364655e+00
+ 2.69057908e-01 4.18033917e+00 4.91304556e+00 9.03946090e-01
+ 1.57084941e+00 2.17603939e+00 2.90992196e+00 3.62588109e+00
+ 1.63575013e+00 1.83761069e+00 1.51682028e+00 2.27387238e+00
+ 1.80091577e+00 1.22309422e+00 2.78913987e-01 4.49138312e+00
+ 4.48989821e+00 3.71440672e+00 2.93214747e+00 3.73172835e+00
+ 4.59275919e-01 1.27068973e+00 2.09326213e+00 4.12579796e+00
+ 1.77093684e+00 3.44900230e-01 3.61852020e+00 1.11681463e+00
+ 3.68282039e+00 1.28506492e-01 3.81696853e+00 3.18327066e+00
+ 3.83310948e+00 4.30177563e+00 2.19856588e+00 3.50603909e+00
+ 1.73100103e+00 2.76333740e+00 2.35939653e-01 1.60275207e+00
+ 4.76039909e+00 4.93217624e+00 9.02787630e-01 4.47530274e+00
+ 4.65413128e-02 4.97227282e+00 2.92044290e+00 2.55029676e+00
+ 7.18709785e-01 2.18373279e+00 8.19303105e-01 2.92081479e+00
+ 2.33489921e-01 3.32435293e-01 4.05367728e+00 4.06860518e+00
+ 1.12956644e+00 4.54257362e+00 1.84698997e+00 4.95303283e+00
+ 2.49043389e+00 8.39570884e-01 1.01448690e+00 3.73846502e+00
+ 1.93362229e+00 2.80773424e+00 2.91524438e+00 2.12978569e+00
+ 6.61970593e-01 3.23645969e+00 4.22392298e+00 1.31816126e+00
+ 8.09498160e-01 4.76339124e+00 3.01293459e+00 9.17056240e-01
+ 4.92125318e+00 2.94641041e+00 2.10488303e+00 1.98515798e+00
+ 4.77988472e+00 1.24481302e+00 7.67557720e-02 1.62836131e-01
+ 4.64653195e+00 1.16679217e+00 4.29382287e+00 8.90443349e-02
+ 4.83596887e+00 1.44907653e+00 2.84257427e+00 9.24580072e-01
+ 3.04051223e+00 4.98747272e+00 9.43146278e-01 3.79681652e+00
+ 4.04265838e+00 1.77852476e+00 1.02556233e+00 7.45853666e-01
+ 2.78899107e+00 1.79690950e+00 3.99005023e-01 2.25208847e+00
+ 3.26968506e+00 7.50008153e-01 3.68962266e+00 3.82815093e+00
+ 3.03484925e+00 2.57026243e+00 1.96151761e+00 4.96778805e+00
+ 2.42736291e+00 2.07075365e+00 2.92723620e+00 1.50832935e+00
+ 4.19849526e+00 6.90871840e-01 2.10170919e+00 1.25363548e+00
+ 1.83843624e+00 1.77248161e+00 3.03312536e+00 3.71848953e+00
+ 1.66397380e+00 3.94080656e+00 2.12738643e+00 3.97140080e+00
+ 4.87325264e+00 2.05357800e+00 3.07068011e+00 3.18967475e-05
+ 3.11078881e+00 1.63030116e+00 7.08782919e-01 1.82694511e+00
+ 2.21913126e-01 5.67776107e-01 4.82328642e+00 3.48844831e+00
+ 2.83220413e+00 1.80785842e+00 2.53805949e+00 3.63377971e+00
+ 4.97066619e+00 8.77142436e-01 3.49455000e-01 1.68879746e+00
+ 1.51916605e+00 9.25860044e-01 1.46793699e+00 2.80037578e+00
+ 3.85524100e+00 3.30026280e+00 4.37508840e-01 3.59109134e+00
+ 3.68172596e+00 4.48932287e+00 1.50366307e-01 4.12552252e+00
+ 1.39265284e+00 3.92987375e+00 3.63132132e-01 4.81999476e+00
+ 5.53662253e-01 2.66571406e+00 7.05897634e-01 1.60586093e+00
+ 2.10248270e+00 2.98515178e+00 3.26119137e+00 1.45931501e+00
+ 2.06685400e+00 3.12592408e+00 2.22035960e+00 2.95703283e+00
+ 6.05273428e-01 2.15882909e+00 4.79298010e+00 2.99121322e+00
+ 4.87719960e+00 1.75822419e+00 2.45572755e+00 3.01277081e-01
+ 2.37153430e+00 6.96513340e-01 4.72450227e+00 3.60016049e-01
+ 4.42969269e+00 4.78838843e+00 4.27843005e+00 1.85357617e+00
+ 1.05116652e+00 2.11832530e+00 3.02832528e-01 2.52656433e-01
+ 1.11721607e+00 6.36893015e-01 1.81462030e+00 9.81404943e-01
+ 4.46764927e+00 4.04336408e+00 6.27490369e-01 2.79899192e+00
+ 3.87263165e+00 2.32139664e+00]
+
+\end{lstlisting}
+
+\subsection*{Code Cell 9}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Matplotlib to draw a histogram
+import numpy
+import matplotlib.pyplot as plt
+x = numpy.random.uniform(0.0, 5.0, 250)
+
+# numpy.random.uniform(0.0, 5.0, 250):
+#0.0: This is the lower bound of the range, so each random number generated
+#will be at least 0.0.
+#5.0: This is the upper bound of the range, meaning each random number
+#generated will be less than or equal to 5.0.
+#250: This specifies the number of random numbers to generate, so the function
+#will return an array of 250 random numbers.
+
+plt.hist(x, 5)
+plt.show ()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_01.png}
+  \caption{Generated output plot for Code Cell 9.}
+\end{figure}
+
+\subsection*{Code Cell 10}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Create an array with 100000 random numbers, and display them using a
+#histogram with 100 bars:
+import numpy
+import matplotlib.pyplot as plt
+x = numpy.random.uniform(0.0, 5.0, 100000)
+plt.hist(x, 100)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_02.png}
+  \caption{Generated output plot for Code Cell 10.}
+\end{figure}
+
+\subsection*{Code Cell 11}
+
+\begin{lstlisting}[style=pythoncode]
+
+#A typical normal data distribution:
+import numpy
+import matplotlib.pyplot as plt
+x = numpy.random.normal(5.0, 1.0, 100000)
+
+plt.hist(x, 100)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_03.png}
+  \caption{Generated output plot for Code Cell 11.}
+\end{figure}
+
+\subsection*{Code Cell 12}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Use the scatter() method to draw a scatter plot diagram:
+import matplotlib.pyplot as plt
+x = [5,7,8,7,2,17,2,9,4,11,12,9,6]
+y = [99,86,87,88,111,86,103,87,94,78,77,85,86]
+
+plt.scatter(x, y)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_04.png}
+  \caption{Generated output plot for Code Cell 12.}
+\end{figure}
+
+\subsection*{Code Cell 13}
+
+\begin{lstlisting}[style=pythoncode]
+
+#A scatter plot with 1000 dots:
+import numpy
+import matplotlib.pyplot as plt
+x = numpy.random.normal(5.0, 1.0, 1000)
+y = numpy.random.normal(10.0, 2.0, 1000)
+
+plt.scatter(x, y)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_05.png}
+  \caption{Generated output plot for Code Cell 13.}
+\end{figure}
+
+\section{Linear Regression}
+
+\subsection*{Code Cell 14}
+
+\begin{lstlisting}[style=pythoncode]
+
+#drawing a scatter plot:
+import matplotlib.pyplot as plt
+
+x = [5,7,8,7,2,17,2,9,4,11,12,9,6]#age
+y = [99,86,87,88,111,86,103,87,94,78,77,85,86]#speed
+
+plt.scatter(x, y)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_06.png}
+  \caption{Generated output plot for Code Cell 14.}
+\end{figure}
+
+\subsection*{Code Cell 15}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Import scipy and draw the line of Linear Regression:
+import matplotlib.pyplot as plt
+from scipy import stats
+
+x = [5,7,8,7,2,17,2,9,4,11,12,9,6]
+y = [99,86,87,88,111,86,103,87,94,78,77,85,86]
+
+slope, intercept, r, p, std_err = stats.linregress(x, y)
+def myfunc(x):
+    return slope * x + intercept
+
+mymodel = list(map(myfunc, x))
+
+plt.scatter(x, y)
+plt.plot(x, mymodel)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_07.png}
+  \caption{Generated output plot for Code Cell 15.}
+\end{figure}
+
+\subsection*{Code Cell 16}
+
+\begin{lstlisting}[style=pythoncode]
+
+from scipy import stats
+x = [5,7,8,7,2,17,2,9,4,11,12,9,6]
+y = [99,86,87,88,111,86,103,87,94,78,77,85,86]
+
+slope, intercept, r, p, std_err = stats.linregress(x, y)
+print(r)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+-0.758591524376155
+
+\end{lstlisting}
+
+\subsection*{Code Cell 17}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Predict the speed of a 10 years old car:
+from scipy import stats
+x = [5,7,8,7,2,17,2,9,4,11,12,9,6]
+y = [99,86,87,88,111,86,103,87,94,78,77,85,86]
+
+slope, intercept, r, p, std_err = stats.linregress(x, y)
+
+def myfunc(x):
+    return slope * x + intercept
+
+speed = myfunc(10)#predict at x=10
+print(speed)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+85.59308314937454
+
+\end{lstlisting}
+
+\subsection*{Code Cell 18}
+
+\begin{lstlisting}[style=pythoncode]
+
+#These values for the x- and y-axis should result in a very bad fit for
+#linear regression:
+import matplotlib.pyplot as plt
+from scipy import stats
+
+x = [89,43,36,36,95,10,66,34,38,20,26,29,48,64,6,5,36,66,72,40]
+y = [21,46,3,35,67,95,53,72,58,10,26,34,90,33,38,20,56,2,47,15]
+
+slope, intercept, r, p, std_err = stats.linregress(x, y)
+
+def myfunc(x):
+    return slope * x + intercept
+
+mymodel = list(map(myfunc, x))#predicted y value 
+
+plt.scatter(x, y)
+plt.plot(x, mymodel)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_08.png}
+  \caption{Generated output plot for Code Cell 18.}
+\end{figure}
+
+\subsection*{Code Cell 19}
+
+\begin{lstlisting}[style=pythoncode]
+
+print(r)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+0.01331814154297491
+
+\end{lstlisting}
+
+\section{Polynomial Regression}
+
+\subsection*{Code Cell 20}
+
+\begin{lstlisting}[style=pythoncode]
+
+#The x-axis represents the hours of the day and the y-axis represents the speed:
+import matplotlib.pyplot as plt
+
+x = [1,2,3,5,6,7,8,9,10,12,13,14,15,16,18,19,21,22]
+y = [100,90,80,60,60,55,60,65,70,70,75,76,78,79,90,99,99,100]
+
+plt.scatter(x, y)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_09.png}
+  \caption{Generated output plot for Code Cell 20.}
+\end{figure}
+
+\subsection*{Code Cell 21}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Import numpy and matplotlib then draw the line of Polynomial Regression:
+import numpy
+import matplotlib.pyplot as plt
+
+x = [1,2,3,5,6,7,8,9,10,12,13,14,15,16,18,19,21,22]
+y = [100,90,80,60,60,55,60,65,70,70,75,76,78,79,90,99,99,100]
+
+mymodel = numpy.poly1d(numpy.polyfit(x, y, 3))
+#Then specify how the line will display, we start at position 1, and end at position 22:
+myline = numpy.linspace(1, 22, 100)
+
+plt.scatter(x, y)
+#Draw the line of polynomial regression:
+plt.plot(myline, mymodel(myline))
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_10.png}
+  \caption{Generated output plot for Code Cell 21.}
+\end{figure}
+
+\subsection*{Code Cell 22}
+
+\begin{lstlisting}[style=pythoncode]
+
+#How well does this data fit in a polynomial regression?
+import numpy
+from sklearn.metrics import r2_score
+
+x = [1,2,3,5,6,7,8,9,10,12,13,14,15,16,18,19,21,22]
+y = [100,90,80,60,60,55,60,65,70,70,75,76,78,79,90,99,99,100]
+
+mymodel = numpy.poly1d(numpy.polyfit(x, y, 3))
+
+print(r2_score(y, mymodel(x)))
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+0.9432150416451026
+
+\end{lstlisting}
+
+\subsection*{Code Cell 23}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Predict the speed of a car passing at 17:00:
+import numpy
+from sklearn.metrics import r2_score
+x = [1,2,3,5,6,7,8,9,10,12,13,14,15,16,18,19,21,22]
+y = [100,90,80,60,60,55,60,65,70,70,75,76,78,79,90,99,99,100]
+
+mymodel = numpy.poly1d(numpy.polyfit(x, y, 3))
+
+speed = mymodel(17)#predict speed at 17
+print(speed)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+88.87331269698001
+
+\end{lstlisting}
+
+\subsection*{Code Cell 24}
+
+\begin{lstlisting}[style=pythoncode]
+
+#These values for the x- and y-axis should result in a very bad fit for polynomial
+#regression:
+import numpy
+import matplotlib.pyplot as plt
+
+x = [89,43,36,36,95,10,66,34,38,20,26,29,48,64,6,5,36,66,72,40]
+y = [21,46,3,35,67,95,53,72,58,10,26,34,90,33,38,20,56,2,47,15]
+
+mymodel = numpy.poly1d(numpy.polyfit(x, y, 3))
+
+myline = numpy.linspace(2, 95, 100)
+
+plt.scatter(x, y)
+plt.plot(myline, mymodel(myline))
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_11.png}
+  \caption{Generated output plot for Code Cell 24.}
+\end{figure}
+
+\subsection*{Code Cell 25}
+
+\begin{lstlisting}[style=pythoncode]
+
+import numpy
+from sklearn.metrics import r2_score
+x = [89,43,36,36,95,10,66,34,38,20,26,29,48,64,6,5,36,66,72,40]
+y = [21,46,3,35,67,95,53,72,58,10,26,34,90,33,38,20,56,2,47,15]
+
+mymodel = numpy.poly1d(numpy.polyfit(x, y, 3))
+
+print(r2_score(y, mymodel(x)))
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+0.009952707566680652
+
+\end{lstlisting}
+
+\section{Multiple Regression}
+
+\subsection*{Code Cell 26}
+
+\begin{lstlisting}[style=pythoncode]
+
+import pandas
+from sklearn import linear_model
+
+df = pandas.read_csv("data.csv")#path required
+
+X = df[['Weight', 'Volume']]
+y = df['CO2']
+
+regr = linear_model.LinearRegression()
+regr.fit(X, y)
+
+#predict the CO2 emission of a car where the weight is 2300kg, and the volume is 1300cm3:
+predictedCO2 = regr.predict([[2300, 1300]])
+print(predictedCO2)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+[107.2087328]
+/home/voare/.venvs/ds/lib/python3.12/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but LinearRegression was fitted with feature names
+  warnings.warn(
+
+\end{lstlisting}
+
+\subsection*{Code Cell 27}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Print the coefficient values of the regression object:
+import pandas
+from sklearn import linear_model
+
+df = pandas.read_csv("data.csv")
+
+X = df[['Weight', 'Volume']]
+y = df['CO2']
+
+regr = linear_model.LinearRegression()
+regr.fit(X, y)
+
+print(regr.coef_)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+[0.00755095 0.00780526]
+
+\end{lstlisting}
+
+\subsection*{Code Cell 28}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Copy the example from before, but change the weight from 2300 to 3300:
+import pandas
+from sklearn import linear_model
+
+df = pandas.read_csv("data.csv")
+
+X = df[['Weight', 'Volume']]
+y = df['CO2']
+
+regr = linear_model.LinearRegression()
+regr.fit(X, y)
+
+predictedCO2 = regr.predict([[3300, 1300]])
+print(predictedCO2)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+[114.75968007]
+/home/voare/.venvs/ds/lib/python3.12/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but LinearRegression was fitted with feature names
+  warnings.warn(
+
+\end{lstlisting}
+
+\section{Train/Test Split \& Model Evaluation}
+
+\subsection*{Code Cell 29}
+
+\begin{lstlisting}[style=pythoncode]
+
+import numpy
+import matplotlib.pyplot as plt
+
+numpy.random.seed(2)
+
+x = numpy.random.normal(3, 1, 100)
+y = numpy.random.normal(150, 40, 100) / x
+
+plt.scatter(x, y)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_12.png}
+  \caption{Generated output plot for Code Cell 29.}
+\end{figure}
+
+\subsection*{Code Cell 30}
+
+\begin{lstlisting}[style=pythoncode]
+
+train_x = x[:80]
+train_y = y[:80]
+
+test_x = x[80:]
+test_y = y[80:]
+
+\end{lstlisting}
+
+\subsection*{Code Cell 31}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Display the same scatter plot with the training set:
+plt.scatter(train_x, train_y)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_13.png}
+  \caption{Generated output plot for Code Cell 31.}
+\end{figure}
+
+\subsection*{Code Cell 32}
+
+\begin{lstlisting}[style=pythoncode]
+
+plt.scatter(test_x, test_y)
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_14.png}
+  \caption{Generated output plot for Code Cell 32.}
+\end{figure}
+
+\subsection*{Code Cell 33}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Draw a polynomial regression line through the data points:
+import numpy
+import matplotlib.pyplot as plt
+
+numpy.random.seed(2)
+
+x = numpy.random.normal(3, 1, 100)
+y = numpy.random.normal(150, 40, 100) / x
+
+train_x = x[:80]
+train_y = y[:80]
+test_x = x[80:]
+test_y = y[80:]
+
+mymodel = numpy.poly1d(numpy.polyfit(train_x, train_y, 4))
+
+myline = numpy.linspace(0, 6, 100)
+
+plt.scatter(train_x, train_y)
+plt.plot(myline, mymodel(myline))
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_15.png}
+  \caption{Generated output plot for Code Cell 33.}
+\end{figure}
+
+\subsection*{Code Cell 34}
+
+\begin{lstlisting}[style=pythoncode]
+
+#How well does the training data fit in a polynomial regression?
+import numpy
+from sklearn.metrics import r2_score
+
+numpy.random.seed(2)
+
+x = numpy.random.normal(3, 1, 100)
+y = numpy.random.normal(150, 40, 100) / x
+
+train_x = x[:80]
+train_y = y[:80]
+test_x = x[80:]
+test_y = y[80:]
+
+mymodel = numpy.poly1d(numpy.polyfit(train_x, train_y, 4))
+
+r2 = r2_score(train_y, mymodel(train_x))
+print(r2)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+0.79886455446298
+
+\end{lstlisting}
+
+\subsection*{Code Cell 35}
+
+\begin{lstlisting}[style=pythoncode]
+
+#How well does my training data fit in a polynomial regression?
+import numpy
+from sklearn.metrics import r2_score
+
+numpy.random.seed(2)
+
+x = numpy.random.normal(3, 1, 100)
+y = numpy.random.normal(150, 40, 100) / x
+
+train_x = x[:80]
+train_y = y[:80]
+
+test_x = x[80:]
+test_y = y[80:]
+
+mymodel = numpy.poly1d(numpy.polyfit(train_x, train_y, 4))
+
+r2 = r2_score(test_y, mymodel(test_x))
+print(r2)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+0.8086921460343566
+
+\end{lstlisting}
+
+\subsection*{Code Cell 36}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Let us find the R2 score when using testing data:
+import numpy
+from sklearn.metrics import r2_score
+numpy.random.seed(2)
+
+x = numpy.random.normal(3, 1, 100)
+y = numpy.random.normal(150, 40, 100) / x
+
+train_x = x[:80]
+train_y = y[:80]
+
+test_x = x[80:]
+test_y = y[80:]
+
+mymodel = numpy.poly1d(numpy.polyfit(train_x, train_y, 4))
+
+r2 = r2_score(test_y, mymodel(test_x))
+
+print(r2)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+0.8086921460343566
+
+\end{lstlisting}
+
+\subsection*{Code Cell 37}
+
+\begin{lstlisting}[style=pythoncode]
+
+#How much money will a buying customer spend, if she or he stays in
+#the shop for 5 minutes?
+print(mymodel(5))
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+22.8796259181172
+
+\end{lstlisting}
+
+\section{Exercises 1 \& 2: Simple Linear \& Logistic Regression}
+
+\subsection*{Code Cell 38}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Sample Python code
+import numpy as np
+from sklearn.linear_model import LinearRegression
+import matplotlib.pyplot as plt
+
+# Training data
+sizes = np.array([50, 60, 70, 80, 100]) # House sizes in square meters
+prices = np.array([150000, 180000, 210000, 240000, 300000]) # Corresponding prices
+
+# Reshape data for sklearn
+sizes = sizes.reshape(-1, 1)
+
+# Create and train the model
+model = LinearRegression()
+model.fit(sizes, prices)
+
+# Predict the price of a new house
+new_size = np.array([[85]]) # New house size
+predicted_price = model.predict(new_size)
+print(f"Predicted price for a house of {new_size[0][0]} sqm is ${predicted_price[0]:,.2f}")
+
+# Plotting the data and the prediction
+plt.scatter(sizes, prices, color='blue', label='Actual prices')
+plt.plot(sizes, model.predict(sizes), color='red', label='Regression Line')
+plt.scatter(new_size, predicted_price, color='green', label='Prediction')
+plt.xlabel('Size (sqm)')
+plt.ylabel('Price ($)')
+plt.title('House Price Prediction')
+plt.legend()
+plt.show()
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+Predicted price for a house of 85 sqm is $255,000.00
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_16.png}
+  \caption{Generated output plot for Code Cell 38.}
+\end{figure}
+
+\subsection*{Code Cell 39}
+
+\begin{lstlisting}[style=pythoncode]
+
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+# Example features (e.g., number of certain keywords, frequency of caps, etc.), and labels
+features = np.array([[0.1, 0.3], [0.4, 0.6], [0.5, 0.2], [0.6, 0.9]]) #Line-1 input labels
+labels = np.array([0, 0, 1, 1]) # 0 = not spam, 1 = spam #Line-2 target label
+
+# Create and train the model
+model = LogisticRegression()
+model.fit(features, labels)
+
+# Predict whether a new email is spam
+new_email_features = np.array([[0.4, 0.7]])
+prediction = model.predict(new_email_features)
+print(f"The email is {'spam' if prediction[0] == 1 else 'not spam'} based on features {new_email_features[0]}.")
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+The email is spam based on features [0.4 0.7].
+
+\end{lstlisting}
+
+\subsection*{Code Cell 40}
+
+\begin{lstlisting}[style=pythoncode]
+
+import numpy
+
+\end{lstlisting}
+
+\subsection*{Code Cell 41}
+
+\begin{lstlisting}[style=pythoncode]
+
+#X represents the size of a tumor in centimeters.
+X = numpy.array([3.78, 2.44, 2.09, 0.14, 1.72, 1.65, 4.92, 4.37, 4.96, 4.52, 3.69, 5.88]).reshape(-1,1)
+#Note: X has to be reshaped into a column from a row for the LogisticRegression() function to work.
+#y represents whether or not the tumor is cancerous (0 for "No", 1 for "Yes").
+y = numpy.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
+
+\end{lstlisting}
+
+\subsection*{Code Cell 42}
+
+\begin{lstlisting}[style=pythoncode]
+
+from sklearn import linear_model
+
+\end{lstlisting}
+
+\subsection*{Code Cell 43}
+
+\begin{lstlisting}[style=pythoncode]
+
+logr = linear_model.LogisticRegression()
+logr.fit(X,y)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+LogisticRegression()
+
+\end{lstlisting}
+
+\subsection*{Code Cell 44}
+
+\begin{lstlisting}[style=pythoncode]
+
+#predict if tumor is cancerous where the size is 3.46mm:
+predicted = logr.predict(numpy.array([3.46]).reshape(-1,1))
+
+\end{lstlisting}
+
+\subsection*{Code Cell 45}
+
+\begin{lstlisting}[style=pythoncode]
+
+import numpy
+from sklearn import linear_model
+
+#Reshaped for Logistic function.
+X = numpy.array([3.78, 2.44, 2.09, 0.14, 1.72, 1.65, 4.92, 4.37, 4.96, 4.52, 3.69, 5.88]).reshape(-1,1)
+y = numpy.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
+
+logr = linear_model.LogisticRegression()
+logr.fit(X,y)
+
+#predict if tumor is cancerous where the size is 3.46mm:
+predicted = logr.predict(numpy.array([3.46]).reshape(-1,1))
+print(predicted)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+[0]
+
+\end{lstlisting}
+
+\section{Student Practice Exercises: House Price Prediction}
+
+\subsection*{Code Cell 46}
+
+\begin{lstlisting}[style=pythoncode]
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# Load the house price data (replace 'house_prices.csv' with your file path)
+data = pd.read_csv("house-prices.csv")
+
+# Select features and target
+X = data[["SqFt", "Bedrooms"]] # Replace with relevant features
+y = data["Price"]
+
+# Create and train the linear regression model
+model = LinearRegression()
+model.fit(X, y)
+
+# Make a prediction for a new house (adjust feature values)
+new_house = [[5, 3]] # Replace with data for a new house
+predicted_price = model.predict(new_house)[0]
+
+# Print the predicted price
+print("Predicted Price:", predicted_price)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+Predicted Price: 31338.070987498984
+/home/voare/.venvs/ds/lib/python3.12/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but LinearRegression was fitted with feature names
+  warnings.warn(
+
+\end{lstlisting}
+
+\subsection*{Code Cell 47}
+
+\begin{lstlisting}[style=pythoncode]
+
+print(data)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+Home   Price  SqFt  Bedrooms  Bathrooms  Offers Brick Neighborhood
+0       1  114300  1790         2          2       2    No         East
+1       2  114200  2030         4          2       3    No         East
+2       3  114800  1740         3          2       1    No         East
+3       4   94700  1980         3          2       3    No         East
+4       5  119800  2130         3          3       3    No         East
+..    ...     ...   ...       ...        ...     ...   ...          ...
+123   124  119700  1900         3          3       3   Yes         East
+124   125  147900  2160         4          3       3   Yes         East
+125   126  113500  2070         2          2       2    No        North
+126   127  149900  2020         3          3       1    No         West
+127   128  124600  2250         3          3       4    No        North
+
+[128 rows x 8 columns]
+
+\end{lstlisting}
+
+\subsection*{Code Cell 48}
+
+\begin{lstlisting}[style=pythoncode]
+
+import numpy as np
+import pandas as pd
+#from sklearn.datasets import load_boston
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Load the Boston house price dataset
+#boston = pd.read_csv("house-prices.csv")
+#data = pd.DataFrame(boston.data, columns=boston.feature_names)
+#data['PRICE'] = boston.target
+
+# Split the dataset into features and target
+#X = data.drop('PRICE', axis=1)
+#y = data['PRICE']
+
+# Select features and target
+X = data[["SqFt", "Bedrooms", "Home", "Bathrooms", "Offers"]] # With five features
+y = data["Price"]
+
+# Split the data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Create and train the linear regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Make predictions
+y_pred = model.predict(X_test)
+
+# Evaluate the model
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+print("Mean Squared Error:", mse)
+print("R^2 Score:", r2)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+Mean Squared Error: 254738265.97502166
+R^2 Score: 0.567799888892129
+
+\end{lstlisting}
+
+\section{Decision Tree Classification}
+
+\subsection*{Code Cell 49}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Read and print the data set:
+import pandas
+df = pandas.read_csv("data2.csv")
+print(df)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+Age  Experience  Rank Nationality   Go
+0    36          10     9          UK   NO
+1    42          12     4         USA   NO
+2    23           4     6           N   NO
+3    52           4     4         USA   NO
+4    43          21     8         USA  YES
+5    44          14     5          UK   NO
+6    66           3     7           N  YES
+7    35          14     9          UK  YES
+8    52          13     7           N  YES
+9    35           5     9           N  YES
+10   24           3     5         USA   NO
+11   18           3     7          UK  YES
+12   45           9     9          UK  YES
+
+\end{lstlisting}
+
+\subsection*{Code Cell 50}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Change string values into numerical values:
+import pandas
+
+df = pandas.read_csv("data2.csv")
+
+d = {'UK': 0, 'USA': 1, 'N': 2}
+df['Nationality'] = df['Nationality'].map(d)
+d = {'YES': 1, 'NO': 0}
+df['Go'] = df['Go'].map(d)
+
+print(df)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+Age  Experience  Rank  Nationality  Go
+0    36          10     9            0   0
+1    42          12     4            1   0
+2    23           4     6            2   0
+3    52           4     4            1   0
+4    43          21     8            1   1
+5    44          14     5            0   0
+6    66           3     7            2   1
+7    35          14     9            0   1
+8    52          13     7            2   1
+9    35           5     9            2   1
+10   24           3     5            1   0
+11   18           3     7            0   1
+12   45           9     9            0   1
+
+\end{lstlisting}
+
+\subsection*{Code Cell 51}
+
+\begin{lstlisting}[style=pythoncode]
+
+#X is the feature columns, y is the target column:
+features = ['Age', 'Experience', 'Rank', 'Nationality']
+X = df[features]
+y = df['Go']
+print(X)
+print(y)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+Age  Experience  Rank  Nationality
+0    36          10     9            0
+1    42          12     4            1
+2    23           4     6            2
+3    52           4     4            1
+4    43          21     8            1
+5    44          14     5            0
+6    66           3     7            2
+7    35          14     9            0
+8    52          13     7            2
+9    35           5     9            2
+10   24           3     5            1
+11   18           3     7            0
+12   45           9     9            0
+0     0
+1     0
+2     0
+3     0
+4     1
+5     0
+6     1
+7     1
+8     1
+9     1
+10    0
+11    1
+12    1
+Name: Go, dtype: int64
+
+\end{lstlisting}
+
+\subsection*{Code Cell 52}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Create and display a Decision Tree:
+import pandas
+from sklearn import tree
+from sklearn.tree import DecisionTreeClassifier
+import matplotlib.pyplot as plt
+df = pandas.read_csv("data2.csv")
+d = {'UK': 0, 'USA': 1, 'N': 2}
+df['Nationality'] = df['Nationality'].map(d)
+d = {'YES': 1, 'NO': 0}
+df['Go'] = df['Go'].map(d)
+features = ['Age', 'Experience', 'Rank', 'Nationality']
+X = df[features]
+y = df['Go']
+dtree = DecisionTreeClassifier()
+dtree = dtree.fit(X, y)
+tree.plot_tree(dtree, feature_names=features)
+
+\end{lstlisting}
+
+\noindent\textbf{\small Output:}
+
+\begin{lstlisting}[style=pythonout]
+
+[Text(0.4, 0.875, 'Rank <= 6.5\ngini = 0.497\nsamples = 13\nvalue = [6, 7]'),
+ Text(0.2, 0.625, 'gini = 0.0\nsamples = 5\nvalue = [5, 0]'),
+ Text(0.30000000000000004, 0.75, 'True  '),
+ Text(0.6, 0.625, 'Age <= 39.5\ngini = 0.219\nsamples = 8\nvalue = [1, 7]'),
+ Text(0.5, 0.75, '  False'),
+ Text(0.4, 0.375, 'Age <= 35.5\ngini = 0.375\nsamples = 4\nvalue = [1, 3]'),
+ Text(0.2, 0.125, 'gini = 0.0\nsamples = 3\nvalue = [0, 3]'),
+ Text(0.6, 0.125, 'gini = 0.0\nsamples = 1\nvalue = [1, 0]'),
+ Text(0.8, 0.375, 'gini = 0.0\nsamples = 4\nvalue = [0, 4]')]
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_17.png}
+  \caption{Generated output plot for Code Cell 52.}
+\end{figure}
+
+\subsection*{Code Cell 53}
+
+\begin{lstlisting}[style=pythoncode]
+
+#Three lines to make our compiler able to draw:
+import sys
+import matplotlib
+matplotlib.use('Agg')
+%matplotlib inline
+
+# Sets Up Matplotlib: The matplotlib.use('Agg') statement makes matplotlib use a backend suitable for 
+#generating images (like in a server environment), rather than displaying them on-screen.
+import pandas
+from sklearn import tree
+from sklearn.tree import DecisionTreeClassifier
+import matplotlib.pyplot as plt
+
+df = pandas.read_csv("data2.csv")
+d = {'UK': 0, 'USA': 1, 'N': 2}
+df['Nationality'] = df['Nationality'].map(d)
+d = {'YES': 1, 'NO': 0}
+df['Go'] = df['Go'].map(d)
+
+features = ['Age', 'Experience', 'Rank', 'Nationality']
+X = df[features]
+y = df['Go']
+
+dtree = DecisionTreeClassifier()
+dtree = dtree.fit(X, y)
+tree.plot_tree(dtree, feature_names=features)
+
+#Two lines to make our compiler able to draw:
+plt.savefig("mygraph.png")
+sys.stdout.flush()
+
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_18.png}
+  \caption{Generated output plot for Code Cell 53.}
+\end{figure}
+
+\end{document}
