@@ -1,0 +1,161 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Standard packages only ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+% Times-like text (common for academic reports)
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\setlength{\headheight}{14pt}
+\addtolength{\topmargin}{-2pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  citecolor=black
+}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  skip=6pt
+}
+
+% Plain listing style -- no colored boxes
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  stringstyle=\ttfamily,
+  numbers=left,
+  numberstyle=\tiny\color{black!60},
+  numbersep=6pt,
+  frame=single,
+  rulecolor=\color{black!50},
+  framesep=4pt,
+  xleftmargin=1.5em,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=4,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+\lstdefinestyle{output}{
+  basicstyle=\ttfamily\footnotesize,
+  frame=single,
+  rulecolor=\color{black!40},
+  framesep=4pt,
+  xleftmargin=1em,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+\lstset{style=python}
+
+% Simple section formatting (no decorative rules)
+\titleformat{\section}
+  {\normalfont\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{1.6em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.4em}
+
+% Header / footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning Lab -- Part I}
+\fancyhead[R]{\small Bemnet Mussa}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\begin{document}
+
+% ============================================================
+% Title page -- standard university lab cover
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{0.6cm}
+\includegraphics[width=3.6cm]{assets/astu-logo.png}
+
+\vspace{0.9cm}
+{\LARGE\bfseries Adama Science and Technology University\par}
+
+\vspace{0.45cm}
+{\large School of Electrical Engineering and Computing\par}
+\vspace{0.2cm}
+{\large Department of Computer Science and Engineering\par}
+
+\vspace{1.1cm}
+\rule{0.85\textwidth}{0.6pt}\\[0.55cm]
+{\Large\bfseries Machine Learning Laboratory Report\par}
+\vspace{0.35cm}
+{\large Part I: Python Code Execution and Observed Results\par}
+\vspace{0.45cm}
+\rule{0.85\textwidth}{0.6pt}
+
+\vspace{1.4cm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}ll@{}}
+\textbf{Course:} & Machine Learning \\
+\textbf{Student Name:} & Bemnet Mussa \\
+\textbf{Student ID:} & UGR/30257/15 \\
+\textbf{Instructor:} & Dr.\ Mesfin \\
+\textbf{Date:} & December 9, 2026 \\
+\end{tabular}
+
+\vfill
+{\small Submitted in partial fulfillment of the laboratory requirements\\
+for the Machine Learning course.}
+\end{titlepage}
+
+% ============================================================
+\tableofcontents
+\newpage
+
+% ============================================================
+\section*{Execution Summary}
+\addcontentsline{toc}{section}{Execution Summary}
+\onehalfspacing
+
+All 53 executable Python code cells from the Part~I laboratory notebook were executed in a local Python~3.12.3 environment (NumPy~2.4.6, SciPy~1.17.1, pandas~3.0.3, Matplotlib~3.11.0, scikit-learn~1.9.1). Every cell completed without error. The run produced 35 text outputs and 18 figures. The code, observed outputs, and plots are recorded below in the order of the original notebook.
+
+\singlespacing
+\vspace{0.6em}
+\noindent\textit{Source notebook:} \texttt{1-Python\_Lab\_Part-I.ipynb}
+
+\newpage
+\input{sections/body.tex}
+
+\end{document}

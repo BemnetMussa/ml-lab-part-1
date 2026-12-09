@@ -1,0 +1,458 @@
+\section{Descriptive Statistics}
+\noindent\textit{Mean, Median, Mode, Standard Deviation and Percentiles}\par\vspace{0.5em}
+
+\subsection*{Code Cell 1}
+\lstinputlisting{code/cell01.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+89.76923076923077
+\end{lstlisting}
+
+\subsection*{Code Cell 2}
+\lstinputlisting{code/cell02.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+87.0
+\end{lstlisting}
+
+\subsection*{Code Cell 3}
+\lstinputlisting{code/cell03.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+86.5
+\end{lstlisting}
+
+\subsection*{Code Cell 4}
+\lstinputlisting{code/cell04.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+ModeResult(mode=np.int64(86), count=np.int64(3))
+\end{lstlisting}
+
+\subsection*{Code Cell 5}
+\lstinputlisting{code/cell05.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+0.9035079029052513
+\end{lstlisting}
+
+\subsection*{Code Cell 6}
+\lstinputlisting{code/cell06.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+1432.2448979591834
+\end{lstlisting}
+
+\subsection*{Code Cell 7}
+\lstinputlisting{code/cell07.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+37.84501153334721
+\end{lstlisting}
+
+\section{Data Distributions and Scatter Plots}
+
+\subsection*{Code Cell 8}
+\lstinputlisting{code/cell08.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+[4.70603111e+00  2.50735828e+00  4.17557760e+00  ...
+ 3.87263165e+00  2.32139664e+00]
+(array of 250 values; truncated for readability)
+\end{lstlisting}
+
+\subsection*{Code Cell 9}
+\lstinputlisting{code/cell09.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure1.png}
+\caption{Histogram of 250 uniform random values (5 bins).}
+\label{fig:cell9}
+\end{figure}
+
+\subsection*{Code Cell 10}
+\lstinputlisting{code/cell10.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure2.png}
+\caption{Histogram of 100000 uniform random values (100 bins).}
+\label{fig:cell10}
+\end{figure}
+
+\subsection*{Code Cell 11}
+\lstinputlisting{code/cell11.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure3.png}
+\caption{Histogram of a normal distribution ($\mu=5$, $\sigma=1$).}
+\label{fig:cell11}
+\end{figure}
+
+\subsection*{Code Cell 12}
+\lstinputlisting{code/cell12.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure4.png}
+\caption{Scatter plot of car age versus speed.}
+\label{fig:cell12}
+\end{figure}
+
+\subsection*{Code Cell 13}
+\lstinputlisting{code/cell13.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure5.png}
+\caption{Scatter plot of 1000 normally distributed points.}
+\label{fig:cell13}
+\end{figure}
+
+\section{Linear Regression}
+
+\subsection*{Code Cell 14}
+\lstinputlisting{code/cell14.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure6.png}
+\caption{Scatter plot used for linear regression (age vs.\ speed).}
+\label{fig:cell14}
+\end{figure}
+
+\subsection*{Code Cell 15}
+\lstinputlisting{code/cell15.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure7.png}
+\caption{Linear regression line fitted to age--speed data.}
+\label{fig:cell15}
+\end{figure}
+
+\subsection*{Code Cell 16}
+\lstinputlisting{code/cell16.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+-0.758591524376155
+\end{lstlisting}
+
+\subsection*{Code Cell 17}
+\lstinputlisting{code/cell17.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+85.59308314937454
+\end{lstlisting}
+
+\subsection*{Code Cell 18}
+\lstinputlisting{code/cell18.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure8.png}
+\caption{Poor linear regression fit on weakly correlated data.}
+\label{fig:cell18}
+\end{figure}
+
+\subsection*{Code Cell 19}
+\lstinputlisting{code/cell19.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+0.01331814154297491
+\end{lstlisting}
+
+\section{Polynomial Regression}
+
+\subsection*{Code Cell 20}
+\lstinputlisting{code/cell20.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure9.png}
+\caption{Scatter plot of hour of day versus speed.}
+\label{fig:cell20}
+\end{figure}
+
+\subsection*{Code Cell 21}
+\lstinputlisting{code/cell21.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure10.png}
+\caption{Cubic polynomial regression fit to hour--speed data.}
+\label{fig:cell21}
+\end{figure}
+
+\subsection*{Code Cell 22}
+\lstinputlisting{code/cell22.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+0.9432150416451026
+\end{lstlisting}
+
+\subsection*{Code Cell 23}
+\lstinputlisting{code/cell23.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+88.87331269698001
+\end{lstlisting}
+
+\subsection*{Code Cell 24}
+\lstinputlisting{code/cell24.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure11.png}
+\caption{Poor polynomial regression fit on weakly correlated data.}
+\label{fig:cell24}
+\end{figure}
+
+\subsection*{Code Cell 25}
+\lstinputlisting{code/cell25.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+0.009952707566680652
+\end{lstlisting}
+
+\section{Multiple Regression}
+
+\subsection*{Code Cell 26}
+\lstinputlisting{code/cell26.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+[107.2087328]
+\end{lstlisting}
+
+\subsection*{Code Cell 27}
+\lstinputlisting{code/cell27.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+[0.00755095 0.00780526]
+\end{lstlisting}
+
+\subsection*{Code Cell 28}
+\lstinputlisting{code/cell28.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+[114.75968007]
+\end{lstlisting}
+
+\section{Train/Test Split and Model Evaluation}
+
+\subsection*{Code Cell 29}
+\lstinputlisting{code/cell29.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure12.png}
+\caption{Scatter plot of the full train/test data set.}
+\label{fig:cell29}
+\end{figure}
+
+\subsection*{Code Cell 30}
+\lstinputlisting{code/cell30.py}
+
+\subsection*{Code Cell 31}
+\lstinputlisting{code/cell31.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure13.png}
+\caption{Training subset scatter plot.}
+\label{fig:cell31}
+\end{figure}
+
+\subsection*{Code Cell 32}
+\lstinputlisting{code/cell32.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure14.png}
+\caption{Testing subset scatter plot.}
+\label{fig:cell32}
+\end{figure}
+
+\subsection*{Code Cell 33}
+\lstinputlisting{code/cell33.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure15.png}
+\caption{Degree-4 polynomial fit on the training set.}
+\label{fig:cell33}
+\end{figure}
+
+\subsection*{Code Cell 34}
+\lstinputlisting{code/cell34.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+0.79886455446298
+\end{lstlisting}
+
+\subsection*{Code Cell 35}
+\lstinputlisting{code/cell35.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+0.8086921460343566
+\end{lstlisting}
+
+\subsection*{Code Cell 36}
+\lstinputlisting{code/cell36.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+0.8086921460343566
+\end{lstlisting}
+
+\subsection*{Code Cell 37}
+\lstinputlisting{code/cell37.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+22.8796259181172
+\end{lstlisting}
+
+\section{Exercises: Simple Linear and Logistic Regression}
+
+\subsection*{Code Cell 38}
+\lstinputlisting{code/cell38.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+Predicted price for a house of 85 sqm is $255,000.00
+\end{lstlisting}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure16.png}
+\caption{Simple linear regression for house price prediction.}
+\label{fig:cell38}
+\end{figure}
+
+\subsection*{Code Cell 39}
+\lstinputlisting{code/cell39.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+The email is spam based on features [0.4 0.7].
+\end{lstlisting}
+
+\subsection*{Code Cell 40}
+\lstinputlisting{code/cell40.py}
+
+\subsection*{Code Cell 41}
+\lstinputlisting{code/cell41.py}
+
+\subsection*{Code Cell 42}
+\lstinputlisting{code/cell42.py}
+
+\subsection*{Code Cell 43}
+\lstinputlisting{code/cell43.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+LogisticRegression()
+\end{lstlisting}
+
+\subsection*{Code Cell 44}
+\lstinputlisting{code/cell44.py}
+
+\subsection*{Code Cell 45}
+\lstinputlisting{code/cell45.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+[0]
+\end{lstlisting}
+
+\section{Student Practice: House Price Prediction}
+
+\subsection*{Code Cell 46}
+\lstinputlisting{code/cell46.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+Predicted Price: 31338.070987498984
+\end{lstlisting}
+
+\subsection*{Code Cell 47}
+\lstinputlisting{code/cell47.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+Home  Price  SqFt  Bedrooms  Bathrooms  Offers Brick Neighborhood
+0       1  114300  1790         2          2       2    No         East
+1       2  114200  2030         4          2       3    No         East
+2       3  114800  1740         3          2       1    No         East
+...
+127   128  124600  2250         3          3       4    No        North
+[128 rows x 8 columns]
+\end{lstlisting}
+
+\subsection*{Code Cell 48}
+\lstinputlisting{code/cell48.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+Mean Squared Error: 254738265.97502166
+R^2 Score: 0.567799888892129
+\end{lstlisting}
+
+\section{Decision Tree Classification}
+
+\subsection*{Code Cell 49}
+\lstinputlisting{code/cell49.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+    Age  Experience  Rank Nationality   Go
+0    36          10     9          UK   NO
+1    42          12     4         USA   NO
+2    23           4     6           N   NO
+3    52           4     4         USA   NO
+4    43          21     8         USA  YES
+5    44          14     5          UK   NO
+6    66           3     7           N  YES
+7    35          14     9          UK  YES
+8    52          13     7           N  YES
+9    35           5     9           N  YES
+10   24           3     5         USA   NO
+11   18           3     7          UK  YES
+12   45           9     9          UK  YES
+\end{lstlisting}
+
+\subsection*{Code Cell 50}
+\lstinputlisting{code/cell50.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+    Age  Experience  Rank  Nationality  Go
+0    36          10     9            0   0
+1    42          12     4            1   0
+2    23           4     6            2   0
+3    52           4     4            1   0
+4    43          21     8            1   1
+5    44          14     5            0   0
+6    66           3     7            2   1
+7    35          14     9            0   1
+8    52          13     7            2   1
+9    35           5     9            2   1
+10   24           3     5            1   0
+11   18           3     7            0   1
+12   45           9     9            0   1
+\end{lstlisting}
+
+\subsection*{Code Cell 51}
+\lstinputlisting{code/cell51.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+    Age  Experience  Rank  Nationality
+0    36          10     9            0
+1    42          12     4            1
+...
+12   45           9     9            0
+
+0     0
+1     0
+...
+12    1
+Name: Go, dtype: int64
+\end{lstlisting}
+
+\subsection*{Code Cell 52}
+\lstinputlisting{code/cell52.py}
+\textbf{Output:}
+\begin{lstlisting}[style=output]
+[Text(... Rank <= 6.5 ...), ...]
+\end{lstlisting}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure17.png}
+\caption{Decision tree visualization (Code Cell 52).}
+\label{fig:cell52}
+\end{figure}
+
+\subsection*{Code Cell 53}
+\lstinputlisting{code/cell53.py}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/figure18.png}
+\caption{Decision tree saved to \texttt{mygraph.png} (Code Cell 53).}
+\label{fig:cell53}
+\end{figure}

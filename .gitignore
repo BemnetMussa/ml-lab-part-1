@@ -2,5 +2,12 @@
 *.log
 *.out
 *.toc
-.ipynb_checkpoints/
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*~
+.DS_Store
 __pycache__/
+.ipynb_checkpoints/

@@ -1,13 +1,27 @@
-# Machine Learning Lab — Part I (Python)
+# Machine Learning Lab — Part I
 
-- **Student:** Bemnet Mussa (`UGR/30257/15`)
-- **Instructor:** Dr. Mesfin
-- **Date:** December 9, 2026
+Laboratory report for **Bemnet Mussa** (UGR/30257/15), Adama Science and Technology University.
 
-## Contents
-- `Bemnet_Mussa_ML_Lab_Part_1.pdf` — Compiled LaTeX submission report containing all 53 executed Python code cells, captured stdout/return outputs, and all 18 generated plots.
-- `Bemnet_Mussa_ML_Lab_Part_1.tex` — LaTeX source for the submission report.
-- `1-Python_Lab_Part-I.ipynb` — Extracted and locally executed Jupyter Notebook (53/53 code cells, 0 errors).
-- `build_report.py` — Script that extracts figures/outputs from the executed notebook and generates the LaTeX report.
-- `data.csv`, `data2.csv`, `house-prices.csv` — Datasets used by the regression and decision tree exercises.
-- `figures/` — All 18 generated Matplotlib plots (`fig_01.png` – `fig_18.png`).
+Includes the executed notebook, datasets, and a compiled LaTeX PDF report with the ASTU logo on the title page.
+
+## Files
+
+| Path | Description |
+|------|-------------|
+| `Bemnet_Mussa_ML_Lab_Part_1.pdf` | Compiled laboratory report (PDF) |
+| `main.tex` | LaTeX source |
+| `sections/body.tex` | Report body (code, outputs, figures) |
+| `code/` | Python snippets included in the report |
+| `figures/` | Plots from notebook execution |
+| `assets/astu-logo.png` | ASTU emblem |
+| `1-Python_Lab_Part-I.ipynb` | Executed lab notebook |
+| `data.csv`, `data2.csv`, `house-prices.csv` | Datasets used in the lab |
+
+## Build the PDF
+
+```bash
+pdflatex main.tex
+pdflatex main.tex
+```
+
+Output: `main.pdf` (also copied as `Bemnet_Mussa_ML_Lab_Part_1.pdf`).
